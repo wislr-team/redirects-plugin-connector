@@ -46,4 +46,6 @@ support@redirects.net, or https://www.redirects.net/claude-connector
 
 ## License
 
-MIT. See `LICENSE`. The license covers the files in this repository. The Redirects service is covered by its own terms at https://www.redirects.net/terms-of-service.
+MIT. See `LICENSE`. The license covers the files in this repository. The Redirects service is covered by its own terms.
+
+Terms of service: https://www.redirects.net/terms-of-service

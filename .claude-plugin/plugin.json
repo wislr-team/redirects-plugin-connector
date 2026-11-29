@@ -1,12 +1,24 @@
 {
   "name": "redirects",
   "displayName": "Redirects by WISLR",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Build the 301 redirect map for a site move. Matches each old URL to its closest new page and scores the match, from URL files, pasted lists or XML sitemaps, using the Redirects connector.",
   "author": {
     "name": "WISLR",
     "url": "https://www.redirects.net"
   },
+  "homepage": "https://www.redirects.net",
+  "documentationUrl": "https://www.redirects.net/claude-connector",
   "license": "MIT",
-  "privacyPolicyUrl": "https://www.redirects.net/privacy-policy"
+  "privacyPolicyUrl": "https://www.redirects.net/privacy-policy",
+  "keywords": [
+    "301 redirects",
+    "redirect mapping",
+    "site migration",
+    "url mapping",
+    "seo",
+    "sitemap",
+    "shopify",
+    "replatforming"
+  ]
 }
