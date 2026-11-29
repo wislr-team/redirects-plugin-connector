@@ -1,8 +1,12 @@
 {
   "name": "redirects",
-  "displayName": "Redirects",
-  "version": "1.0.0",
+  "displayName": "Redirects by WISLR",
+  "version": "1.0.1",
   "description": "Build the 301 redirect map for a site move. Matches each old URL to its closest new page and scores the match, from URL files, pasted lists or XML sitemaps, using the Redirects connector.",
-  "author": { "name": "WISLR", "url": "https://www.redirects.net" },
-  "license": "MIT"
+  "author": {
+    "name": "WISLR",
+    "url": "https://www.redirects.net"
+  },
+  "license": "MIT",
+  "privacyPolicyUrl": "https://www.redirects.net/privacy-policy"
 }
