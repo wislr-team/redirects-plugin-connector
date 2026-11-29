@@ -11,7 +11,7 @@ Redirects matches the URLs of a site being replaced (the old URLs) to the URLs o
 
 Ask which site is being replaced and which is replacing it, then take each list the easiest way the person has it:
 
-- **Files.** Two CSV or text files with a column named `url`, or one URL per line. Use `match_files`. A file can hold up to 150,000 URLs and 50 MB.
+- **Files.** Two CSV or text files with a column named `url`, or one URL per line. Use `match_files`. A file can hold up to 250,000 URLs and 150 MB.
 - **Sitemaps.** `read_sitemap` takes a sitemap address or a home page and returns a `list_id`. `path_contains` narrows it to one part of a site, such as `/products/`. Pass the ids to `match_urls` as `old_list_id` and `new_list_id`.
 - **Text.** Short lists pasted into the chat go to `match_urls` as `old_urls` and `new_urls`, up to 2,000 URLs each.
 
