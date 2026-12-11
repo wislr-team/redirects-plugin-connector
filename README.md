@@ -6,12 +6,12 @@ Redirects by WISLR matches the URLs of a site being replaced to the URLs of the 
 
 ## What is in this plugin
 
-| Part | What it does |
-| --- | --- |
-| `skills/redirect-map` | Teaches Claude the job: get the two URL lists, start a match, wait for it, report the weak and unmatched URLs, and hand over the result file. |
-| `.mcp.json` | Points Claude at the Redirects connector at `https://app.redirects.net/mcp`. |
+Two things:
 
-There are no hooks, commands, agents or scripts. The plugin runs nothing on your computer.
+- **A skill, redirect-map.** It teaches Claude the job: get the two URL lists, start a match, wait for it, report the weak and unmatched URLs, and hand over the result file.
+- **The Redirects connector.** It is how Claude reaches your Redirects account to run the match.
+
+That is all of it. The plugin runs nothing on your computer.
 
 ## What you can ask
 
@@ -26,7 +26,7 @@ A Redirects account. It is free, and you can create one while connecting. The fi
 
 ## What is sent where
 
-The plugin sends data to one place: the Redirects connector at `app.redirects.net`.
+The plugin sends data to one place: the Redirects connector at app.redirects.net.
 
 - When you ask for a match, Claude sends the URL lists or files you gave it, or the sitemap addresses to read, and a name for the match.
 - Redirects fetches a sitemap only from the public web, and only when you ask for one to be read.
@@ -44,8 +44,8 @@ A score is a guide. Every match should be checked by a person before its redirec
 
 support@redirects.net, or https://www.redirects.net/claude-connector
 
-## License
+## Terms
 
-MIT. See `LICENSE`. The license covers the files in this repository. The Redirects service is covered by its own terms.
+The files in this repository are open source under MIT. The Redirects service is covered by its own terms.
 
 Terms of service: https://www.redirects.net/terms-of-service
