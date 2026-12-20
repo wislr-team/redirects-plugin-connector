@@ -1,8 +1,8 @@
 {
   "name": "redirects",
   "displayName": "Redirects by WISLR",
-  "version": "1.1.0",
-  "description": "Build the 301 redirect map for a site move. Matches each old URL to its closest new page and scores the match, from URL files, pasted lists or XML sitemaps. Add your own rules, approve the matches, and hand the result to a Shopify store, using the Redirects connector.",
+  "version": "1.2.0",
+  "description": "Plan and build the 301 redirects for a site move, then test them after launch. Matches each old URL to its closest new page and scores the match, from URL files, pasted lists or XML sitemaps. Add your own rules, approve the matches, hand the result to a Shopify store, and check the live redirects once or on a schedule, using the Redirects connector.",
   "author": {
     "name": "WISLR",
     "url": "https://www.redirects.net"
@@ -36,6 +36,11 @@
     "technical seo",
     "seo tools",
     "seo",
-    "shopify"
+    "shopify",
+    "redirect plan",
+    "redirect checker",
+    "redirect monitoring",
+    "broken redirects",
+    "redirect chains"
   ]
 }
