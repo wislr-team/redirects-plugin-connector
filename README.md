@@ -11,7 +11,7 @@ Two things:
 - **A skill, redirect-map.** It teaches Claude the job: get the two URL lists, start a match, wait for it, report the weak and unmatched URLs, apply your own rules, record which matches you approve, hand over the result, and test the redirects after launch. Asked for a redirect plan, it works through a list of 39 steps in four phases, with notes for Shopify, Adobe Commerce, Salesforce B2C Commerce, WordPress, BigCommerce and Webflow.
 - **The Redirects connector.** It is how Claude reaches your Redirects account to run the match.
 
-That is all of it. The skill's folder also holds one small Python script, `check_redirects.py`, for testing a staging site that Redirects cannot reach. It runs only when you ask for that test, and it requests the URLs in your own match file and nothing else.
+That is all of it. The plugin runs nothing on your computer.
 
 ## What you can ask
 

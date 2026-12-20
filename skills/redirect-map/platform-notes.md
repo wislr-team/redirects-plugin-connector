@@ -45,7 +45,7 @@ Recommend crawler access before any crawl or test:
 
 1. In the Shopify admin, open Online Store, then Preferences, and find Crawler access.
 2. Create a signature. It gets a name, one domain and a period after which it expires.
-3. Put the three values it gives (`Signature-Input`, `Signature` and `Signature-Agent`) into the crawler as request headers. With `check_redirects.py`, pass each one with `--header`. For a check run by Redirects, the store's owner adds the three values on the match's Monitor page at app.redirects.net or in the Redirects app in the Shopify admin.
+3. Put the three values it gives (`Signature-Input`, `Signature` and `Signature-Agent`) into the crawler as request headers. For a check run by Redirects, the store's owner adds the three values on the match's Monitor page at app.redirects.net or in the Redirects app in the Shopify admin.
 4. A signature covers one domain. A store with several domains needs one for each, and an expired one has to be made again.
 
 The signature is a secret. Ask the person to enter it in their own tool. Do not ask them to paste it into the chat.
