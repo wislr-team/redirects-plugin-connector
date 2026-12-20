@@ -125,29 +125,19 @@ Write the readings into the plan on each check date, next to the result of the f
 
 ## Testing a full map
 
-Steps 24 and 34 test every row of the map, which a person cannot do by hand. The `matches` file from `download_match` is the reference: it says where each old URL should land. There are four ways to run the test. Use the first one that fits.
+Steps 24 and 34 test every row of the map, which a person cannot do by hand. The `matches` file from `download_match` is the reference: it says where each old URL should land. There are three ways to run the test. Use the first one that fits.
 
 ### A. A check by Redirects, once the site is live
 
 `check_redirects` tests the match against the live site from a server Redirects keeps for checks, and `get_redirect_check` returns the counts and the rows. Section 7 of `SKILL.md` has the steps. It needs nothing installed, it can repeat daily or weekly, and it keeps every result. It tests the first 500 rows on a site until the person shows the site is theirs with a TXT record or Shopify crawler access. It reaches only the public web, so it cannot test a staging site behind a login.
 
-### B. Run the bundled checker
+### B. A crawler in list mode
 
-Use this before launch, against a staging host, or when a check by Redirects cannot reach the site. `check_redirects.py` in this skill's folder requests every old URL in a `matches` file and writes one result row per URL. It needs Python 3 and nothing else.
+Use this before launch, against a staging host, or when a check by Redirects cannot reach the site. The person pastes the old URLs into a crawler's list mode, sets it to follow redirects, and exports the result with the status code and final address of each URL. Compare that export with the `matches` file. A site that blocks automated requests answers with 429 or 403. Have the site allow the crawler first. On Shopify that is a crawler access signature (see `platform-notes.md`).
 
-    python check_redirects.py matches.csv --out results.csv
+### C. A sample by hand
 
-With a shell that can reach the web, run it yourself. Otherwise give the person the file and the command. To test before launch, `--host staging.example.com` sends the requests to another host. It makes 4 requests at a time by default, and `--workers` changes that. Keep the number low on a small server.
-
-A site that blocks automated requests answers with 429 or 403 and the rows come back as `error`. Have the site allow the tool first. On Shopify that is a crawler access signature (see `platform-notes.md`), passed with `--header` once for each of its three values.
-
-### C. A crawler in list mode
-
-The person pastes the old URLs into a crawler's list mode, sets it to follow redirects, and exports the result with the status code and final address of each URL. Compare that export with the `matches` file.
-
-### D. A sample by hand
-
-With a tool of your own that fetches web pages and no shell, test the marked pages from step 8 and a few URLs from each group. Say how many you tested and that it was a sample.
+With a tool of your own that fetches web pages, test the marked pages from step 8 and a few URLs from each group. Say how many you tested and that it was a sample.
 
 ### What each result means
 
@@ -166,6 +156,6 @@ With a tool of your own that fetches web pages and no shell, test the marked pag
 | `blocked` | The site refused the request (401, 403, 429 or a bot challenge) | It could not be checked. Allow the tool through, then test again |
 | `error` | No answer, a timeout or a certificate fault | It could not be checked. Test again, then check the host |
 
-The last three results say nothing about whether the redirect works. Count them apart from the broken rows. The bundled checker reports the last four as `error`.
+The last three results say nothing about whether the redirect works. Count them apart from the broken rows.
 
 Report the count of each result, and the count by part of the site (products, categories, blog). A fault that hits one whole group usually has one cause, such as a rule that was not loaded. Put the failed rows in a fix list, and write the date, the number tested and the number failed into the plan.

@@ -120,4 +120,4 @@ Every check is kept. `list_redirect_checks` gives the history of a match's check
 
 ## What Redirects does not do
 
-It does not change a live site, a server or a store. It produces the map and tests the redirects once they are live. Putting the redirects in place is done in the site's platform or server by the person. A check reaches only sites on the public web, so a staging site behind a login is tested with `check_redirects.py` in this skill's folder, by the person or by you where you have a shell that can reach it.
+It does not change a live site, a server or a store. It produces the map and tests the redirects once they are live. Putting the redirects in place is done in the site's platform or server by the person. A check reaches only sites on the public web. A staging site behind a login is tested by the person with their own crawler, and `redirect-plan.md` says how. Do not run a test from the person's computer.
