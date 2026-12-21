@@ -9,7 +9,7 @@ Steps marked **Redirects** are done with the connector's tools. The others are d
 ### Ownership
 
 1. **The redirect map has a named owner who starts before the build freeze.** Name the person and compare their start date with the freeze. After the freeze the map cannot change a single new URL.
-2. **The place the redirects will live is known, with its limits.** Ask whether it takes pattern rules. Shopify redirects are one to one with no patterns, so a large catalog needs a bulk file. Ask which system answers when the platform's limit is passed, such as a CDN, and who deploys to it. `platform-notes.md` has the questions and known limits for each platform.
+2. **The place the redirects will live is known, with its limits.** Ask whether it takes pattern rules. Shopify redirects are one to one with no patterns, so a large catalog needs a bulk file. Ask which system answers when the platform's limit is passed, such as a CDN, and who deploys to it. The `platform-notes` file has the questions and known limits for each platform.
 
 ### The list of old URLs
 
@@ -125,15 +125,15 @@ Write the readings into the plan on each check date, next to the result of the f
 
 ## Testing a full map
 
-Steps 24 and 34 test every row of the map, which a person cannot do by hand. The `matches` file from `download_match` is the reference: it says where each old URL should land. There are three ways to run the test. Use the first one that fits.
+Steps 24 and 34 test every row of the map, which a person cannot do by hand. The `matches` file from the connector's export tool is the reference: it says where each old URL should land. There are three ways to run the test. Use the first one that fits.
 
 ### A. A check by Redirects, once the site is live
 
-`check_redirects` tests the match against the live site from a server Redirects keeps for checks, and `get_redirect_check` returns the counts and the rows. Section 7 of `SKILL.md` has the steps. It needs nothing installed, it can repeat daily or weekly, and it keeps every result. It tests the first 500 rows on a site until the person shows the site is theirs with a TXT record or Shopify crawler access. It reaches only the public web, so it cannot test a staging site behind a login.
+`check_redirects` tests the match against the live site from a server Redirects keeps for checks, and `get_redirect_check` returns the counts and the rows. Section 7 of the skill has the steps. It uses no software of the person's, it can repeat daily or weekly, and it keeps every result. It tests the first 500 rows on a site until the person shows the site is theirs with a TXT record or Shopify crawler access. It reaches only the public web, so it cannot test a staging site behind a login.
 
 ### B. A crawler in list mode
 
-Use this before launch, against a staging host, or when a check by Redirects cannot reach the site. The person pastes the old URLs into a crawler's list mode, sets it to follow redirects, and exports the result with the status code and final address of each URL. Compare that export with the `matches` file. A site that blocks automated requests answers with 429 or 403. Have the site allow the crawler first. On Shopify that is a crawler access signature (see `platform-notes.md`).
+Use this before launch, against a staging host, or when a check by Redirects cannot reach the site. The person pastes the old URLs into a crawler's list mode, sets it to follow redirects, and exports the result with the status code and final address of each URL. Compare that export with the `matches` file. A site that blocks automated requests answers with 429 or 403. Have the site allow the crawler first. On Shopify that is a crawler access signature (see the `platform-notes` file).
 
 ### C. A sample by hand
 

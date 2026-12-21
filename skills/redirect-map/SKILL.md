@@ -13,7 +13,7 @@ A request for a redirect map goes straight to sections 1 through 6. A request to
 
 A redirect plan covers the whole job around the map: which old URLs exist, which of them matter most, where each one goes, who puts the redirects in place, and what gets tested after launch.
 
-**Read `redirect-plan.md` in this skill's folder before writing a plan.** It lists every step in four phases (while the site is being built, before launch, launch day, after launch), with how to confirm each one and which steps the connector's tools do. It also names the Search Console, analytics and log reports to watch after launch, and the extra steps for a change of domain, including Search Console's Change of Address tool. Work from that list. Do not write a plan from memory.
+**Read the `redirect-plan` file in this skill's folder before writing a plan.** It lists every step in four phases (while the site is being built, before launch, launch day, after launch), with how to confirm each one and which steps the connector's tools do. It also names the Search Console, analytics and log reports to watch after launch, and the extra steps for a change of domain, including Search Console's Change of Address tool. Work from that list. Do not write a plan from memory.
 
 Open with these four questions, leaving out any the conversation has already answered:
 
@@ -22,14 +22,14 @@ Open with these four questions, leaving out any the conversation has already ans
 3. Which platform is the old site on, which is the new one on, and where will the redirects be put in place (the platform, the web server, a CDN)? Who does that?
 4. Is any part of the old site being retired and not rebuilt?
 
-When the person names a platform for the old site or the new one (Shopify, Adobe Commerce or Magento, Salesforce B2C Commerce, WordPress, BigCommerce, Webflow), read its section in `platform-notes.md` in this skill's folder. It holds the questions to ask for that platform and what is known about its redirects, such as limits and paths that cannot be redirected. For any other platform, use the general questions at the top of that file.
+When the person names a platform for the old site or the new one (Shopify, Adobe Commerce or Magento, Salesforce B2C Commerce, WordPress, BigCommerce, Webflow), read its section in the `platform-notes` file in this skill's folder. It holds the questions to ask for that platform and what is known about its redirects, such as limits and paths that cannot be redirected. For any other platform, use the general questions at the top of that file.
 
 Then go through the phases with the person in order, starting at the phase their dates put them in. A site that has already launched starts at phase 4. Do the steps marked **Redirects** with the tools as you reach them (sections 1 through 7 below), and fill the plan with the counts the tools return for their site. Do not hand over a generic checklist.
 
 Two parts of the plan need extra care:
 
 - **The pages that matter most.** Redirects does not know which pages bring in traffic, sales or links. Ask the person for their top pages, a few hundred at most, and run them as a second, small match: the top pages as `old_urls` in `match_urls`, against the same new list. Every row of a small match can be read with `get_match_rows`, so go through all of them with the person.
-- **Testing after launch.** Once the new site is live, the `check_redirects` tool tests the match against it and a schedule repeats the test (section 7). Before launch, or where the tool cannot reach, `redirect-plan.md` gives the other ways to test and what each result means. Put the tests in the plan with calendar dates worked out from the launch date: launch day, one week later and one month later.
+- **Testing after launch.** Once the new site is live, the `check_redirects` tool tests the match against it and a schedule repeats the test (section 7). Before launch, or where the tool cannot reach, the `redirect-plan` file gives the other ways to test and what each result means. Put the tests in the plan with calendar dates worked out from the launch date: launch day, one week later and one month later.
 
 Finish by writing the plan as one document the person can keep: what is changing and when, every step with its state (done, open or does not apply), its owner and its date, the counts from the tools, the decisions still open (each old URL with no match is one), and the dated tests. Offer to pick the plan up again at each test.
 
@@ -92,7 +92,7 @@ Every match has a send list: the rows that will become redirects. A row is on it
 
 ## 6. Hand over the result
 
-`download_match` returns the result as a CSV (`matches`), the send list as a Shopify redirect import file (`shopify_import`), or the new URLs that no old URL was matched to (`unmatched_new_urls`).
+The connector's export tool returns the result as a CSV (`matches`), the send list as a Shopify redirect import file (`shopify_import`), or the new URLs that no old URL was matched to (`unmatched_new_urls`).
 
 For a Shopify store that has the Redirects app, `list_stores` shows the stores connected to the account and `add_match_to_store` puts the match into that store's Redirects app. Nothing is sent to the store by this. The person opens the app in their Shopify admin, reviews the match and presses Send there. Say so, so they know the redirects are not live yet.
 
@@ -105,11 +105,11 @@ For a Shopify store that has the Redirects app, `list_stores` shows the stores c
 - **Broken.** No redirect, a 404, the wrong page, a destination that returns an error, a loop, or a chain that never reaches a page.
 - **Could not check.** The site refused the request, or it failed. This says nothing about whether the redirect works, so do not report these rows as broken.
 
-Report the four counts, then read the broken rows, which `get_redirect_check` returns by default, and go through them with the person. Each row has the old URL, the page it should lead to, the result, the day that result began, the number of redirects, and where the old URL ends. The table at the end of `redirect-plan.md` says what to do about each result.
+Report the four counts, then read the broken rows, which `get_redirect_check` returns by default, and go through them with the person. Each row has the old URL, the page it should lead to, the result, the day that result began, the number of redirects, and where the old URL ends. The table at the end of the `redirect-plan` file says what to do about each result.
 
 What a check covers:
 
-- It tests the first 500 matched rows on a site. It tests every row once the person has shown the site is theirs, with a TXT record on the domain or, for a Shopify store, with crawler access. Both are added on the match's Monitor page at app.redirects.net. Crawler access can also be added in the Redirects app in the Shopify admin.
+- It tests the first 500 matched rows on a site. It tests every row once the person has shown the site is theirs, with a TXT record on the domain or, for a Shopify store, with crawler access. Both are added on the match's Monitor page in the Redirects web app. Crawler access can also be added in the Redirects app in the Shopify admin.
 - Crawler access is a secret. Never ask for it and never accept it in the conversation.
 - A site nobody has shown to be theirs takes a set number of checks a day, from every account together. A check refused for that reason says so, and showing the site is theirs lifts the limit.
 - Many rows that could not be checked on a Shopify store usually mean Shopify slowed the requests. Crawler access lets them through.
@@ -120,4 +120,4 @@ Every check is kept. `list_redirect_checks` gives the history of a match's check
 
 ## What Redirects does not do
 
-It does not change a live site, a server or a store. It produces the map and tests the redirects once they are live. Putting the redirects in place is done in the site's platform or server by the person. A check reaches only sites on the public web. A staging site behind a login is tested by the person with their own crawler, and `redirect-plan.md` says how. Do not run a test from the person's computer.
+It does not change a live site, a server or a store. It produces the map and tests the redirects once they are live. Putting the redirects in place is done in the site's platform or server by the person. A check reaches only sites on the public web. A staging site behind a login is tested by the person with their own crawler, and the `redirect-plan` file says how. Do not run a test from the person's computer.

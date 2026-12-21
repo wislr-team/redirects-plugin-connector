@@ -32,7 +32,7 @@ Questions to ask:
 What is known:
 
 - **The URL structure is fixed.** Products are at `/products/`, collections at `/collections/`, pages at `/pages/` and blog posts at `/blogs/<blog>/`. Only the handle at the end can be chosen.
-- **Every old URL needs its own entry.** Shopify has no pattern or wildcard redirects on the server. A large catalog needs a bulk file, which is what `download_match` with `shopify_import` returns.
+- **Every old URL needs its own entry.** Shopify has no pattern or wildcard redirects on the server. A large catalog needs a bulk file, which is what the connector's export tool returns as `shopify_import`.
 - **Limits.** A store holds 100,000 redirects, and 20,000,000 on Shopify Plus. One entry can be 1,024 characters long. When the map is larger than the limit, the redirects for the most valuable pages go in first.
 - **The entry format.** "Redirect from" is a path that starts with `/`, with no domain. "Redirect to" can be a path or a full address. Load a large file in batches of about 1,000 rows, so a fault is easy to find.
 - **A redirect only works when the old path would otherwise return 404.** A path that still shows a live page in the store is not redirected.
@@ -45,7 +45,7 @@ Recommend crawler access before any crawl or test:
 
 1. In the Shopify admin, open Online Store, then Preferences, and find Crawler access.
 2. Create a signature. It gets a name, one domain and a period after which it expires.
-3. Put the three values it gives (`Signature-Input`, `Signature` and `Signature-Agent`) into the crawler as request headers. For a check run by Redirects, the store's owner adds the three values on the match's Monitor page at app.redirects.net or in the Redirects app in the Shopify admin.
+3. Put the three values it gives (`Signature-Input`, `Signature` and `Signature-Agent`) into the crawler as request headers. For a check run by Redirects, the store's owner adds the three values on the match's Monitor page in the Redirects web app or in the Redirects app in the Shopify admin.
 4. A signature covers one domain. A store with several domains needs one for each, and an expired one has to be made again.
 
 The signature is a secret. Ask the person to enter it in their own tool. Do not ask them to paste it into the chat.
@@ -66,7 +66,7 @@ What is known:
 - **The platform makes its own 301s.** With "Create Permanent Redirect for URLs if URL Key Changed" set to Yes, changing the URL key of a product, category or page adds a redirect from the old key. These cover changes made inside the catalog, not URLs from another platform.
 - **Turning off automatic rewrite generation removes the existing rewrites of that type.** Confirm the setting before anyone changes it during the build.
 - **Filter and sort URLs are usually left out of the map.** They are variations of a category page.
-- **Redirects has its own extension for this platform.** Redirects By WISLR is in the Adobe Commerce Marketplace (https://commercemarketplace.adobe.com/redirects-by-wislr-module-redirects.html). It works on Magento Open Source and Adobe Commerce 2.4.4 and later. It runs a match against a store view's pages inside the admin, imports the approved matches as URL rewrites in bulk, and can undo an import. It also imports a match file made in this chat, so offer it when the person asks how to load a large map.
+- **Redirects has its own extension for this platform.** Redirects By WISLR is in the Adobe Commerce Marketplace. It works on Magento Open Source and Adobe Commerce 2.4.4 and later. It runs a match against a store view's pages inside the admin, imports the approved matches as URL rewrites in bulk, and can undo an import. It also imports a match file made in this chat, so offer it when the person asks how to load a large map.
 
 ## Salesforce B2C Commerce
 
@@ -74,7 +74,7 @@ Questions to ask:
 
 1. Is the storefront built on SFRA or SiteGenesis, or is it headless?
 2. How many sites and locales are there, and which hostnames does each answer on?
-3. Do the old URLs include the platform's long form, such as `/on/demandware.store/Sites-...`?
+3. Do the old URLs include the platform's long form, the paths that begin with `/on/` and name the site?
 4. Who has Business Manager access, and how do changes reach production?
 5. How many redirects does the map need? The platform's quotas are small, so a large map may have to live at the CDN.
 

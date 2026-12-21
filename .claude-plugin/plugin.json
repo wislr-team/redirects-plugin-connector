@@ -1,7 +1,7 @@
 {
   "name": "redirects",
   "displayName": "Redirects by WISLR",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Plan and build the 301 redirects for a site move, then test them after launch. Matches each old URL to its closest new page and scores the match, from URL files, pasted lists or XML sitemaps. Add your own rules, approve the matches, hand the result to a Shopify store, and check the live redirects once or on a schedule, using the Redirects connector.",
   "author": {
     "name": "WISLR",
